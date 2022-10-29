@@ -9,32 +9,50 @@
 
 # react-c4b-ui
 
+![npm](https://img.shields.io/npm/v/@code4bones/react-c4b-ui?label=latest)
+![npm](https://img.shields.io/npm/dt/@code4bones/react-c4b-ui?style=flat-square&label=installs)
 
-![](https://img.shields.io/github/downloads/code4bones/react-c4b-ui/treemenu/total) ![](https://img.shields.io/github/watchers/code4bones/react-c4b-ui) ![](https://img.shields.io/github/forks/code4bones/react-c4b-ui) ![](https://img.shields.io/github/tag/code4bones/react-c4b-ui) ![](https://img.shields.io/github/release/code4bones/react-c4b-ui) ![](https://img.shields.io/github/issues/code4bones/react-c4b-ui)
+![](https://img.shields.io/github/downloads/code4bones/react-c4b-ui/total) ![](https://img.shields.io/github/watchers/code4bones/react-c4b-ui) ![](https://img.shields.io/github/forks/code4bones/react-c4b-ui)  ![](https://img.shields.io/github/release/code4bones/react-c4b-ui) ![](https://img.shields.io/github/issues/code4bones/react-c4b-ui)
 
-###Links
+### Links
 
 [Change log](https://github.com/code4bones/react-c4b-ui/wiki/Change-Log "Change log")
+
+### System default / custom theme 
+
+![sample](https://github.com/code4bones/react-c4b-ui/blob/b861d11fd4b7d948911b386531596ff803350a00/samples.png?raw=true "sample")
+
 
 ### Install
 
 
-`$ npm install react-c4b-ui`
+`$ yarn add @code4bones/react-c4b-ui`
 
-#### Initial usage
+#### Brief
 
 ```tsx
 
-	const ITEMS :  TreeMenuItem[] = [{ ... }]
+import  {TreeMenu, TreeMenuActions,TreeMenuItem }  from "@code4bones/react-c4b-ui";
+import "@code4bones/react-c4b-ui/build/styles.css";
 
-	const ref = createRef<TreeMenuActions>();
+const ITEMS : TreeMenuItem[] = [{
+  id:"item1",
+  title:"Item 1",
+  // other TreeMenuItem's props
+    childs:[{
+     id:"sub",
+     title:"Subitem 1",
+   }]
+}];
 
+// if your need to use exponsed actions
+const ref = createRef<TreeMenuActions>();
 
-	<TreeMenu
-	   ref={ref}
-	   items={ITEMS}
-	   onClick={onClick} 
-	/>
+<TreeMenu
+  ref={ref}
+  items={ITEMS}
+  onClick={onClick} 
+/>
 
 ```
 
